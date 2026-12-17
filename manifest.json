@@ -1,6 +1,6 @@
 {
   "name": "MessageSpammer",
-  "description": "MessageSpammer 2.2.0 by sy — Endcord. general.py spam shape. MessageActions→Rest→fetch, 8 retries, spamstop, no soft count cap, use current channel. Fixes nonce arg-shape, error normalization, token resolve.",
+  "description": "MessageSpammer 2.2.0 by sy \u2014 Endcord. general.py spam. fetch-first (fixes nonce crash), delay field, no soft count cap, spamstop.",
   "authors": [
     {
       "name": "sy",
@@ -12,5 +12,5 @@
     "icon": "ic_message_24px"
   },
   "version": "2.2.0",
-  "hash": "804c38edb4c717b52d3d3370ae8a2f17c8f21ab7f7d86431b4a92a797fee05c0"
+  "hash": "a71a08e5dce5176ef7e54668809d5e1880a755034c2381d5481741b53f3e7a87"
 }
