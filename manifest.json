@@ -1,6 +1,6 @@
 {
   "name": "MessageSpammer",
-  "description": "MessageSpammer 2.1.0 by sy \u2014 Endcord. general.py spam shape. MessageActions\u2192Rest\u2192fetch, 8 retries, spamstop, no soft count cap, use current channel.",
+  "description": "MessageSpammer 2.2.0 by sy — Endcord. general.py spam shape. MessageActions→Rest→fetch, 8 retries, spamstop, no soft count cap, use current channel. Fixes nonce arg-shape, error normalization, token resolve.",
   "authors": [
     {
       "name": "sy",
@@ -11,6 +11,6 @@
   "vendetta": {
     "icon": "ic_message_24px"
   },
-  "version": "2.1.0",
+  "version": "2.2.0",
   "hash": "804c38edb4c717b52d3d3370ae8a2f17c8f21ab7f7d86431b4a92a797fee05c0"
 }
