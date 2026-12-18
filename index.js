@@ -13,7 +13,7 @@ function fbp(){try{if(metro.findByProps)return metro.findByProps.apply(metro,arg
 function fbs(n){try{if(metro.findByStoreName)return metro.findByStoreName(n);}catch(_e){}return null;}
 
 var abortFlags={};
-var running=false;
+var running=false,unpatches=[];
 var runId=0;
 var activeChannel="";
 var sent=0;
@@ -289,7 +289,46 @@ function fillChannel(){
   return "";
 }
 
+
+function registerSlash(){
+  try{
+    var Commands=fbp("registerCommand")||fbp("registerCommand","unregisterCommand")||(vendetta.commands&&vendetta.commands);
+    var reg=null;
+    if(Commands&&typeof Commands.registerCommand==="function")reg=Commands.registerCommand.bind(Commands);
+    else if(vendetta.commands&&typeof vendetta.commands.registerCommand==="function")reg=vendetta.commands.registerCommand.bind(vendetta.commands);
+    if(!reg){log("no CommandsAPI");return false;}
+    var un=reg({
+      name:"spam",
+      description:"Spam a message (Message Spammer)",
+      options:[
+        {name:"message",displayName:"message",description:"Text to spam",required:false,type:3},
+        {name:"count",displayName:"count",description:"How many messages",required:false,type:4},
+        {name:"delay",displayName:"delay",description:"Delay ms between messages",required:false,type:4},
+        {name:"channel",displayName:"channel",description:"Channel ID (default current)",required:false,type:3}
+      ],
+      execute:function(args,ctx){
+        try{
+          var get=function(n){if(!args)return null;for(var i=0;i<args.length;i++)if(args[i]&&args[i].name===n)return args[i].value;return null;};
+          var msg=get("message");if(msg!=null)storage.message=String(msg);
+          var c=get("count");if(c!=null)storage.count=Number(c)||storage.count;
+          var d=get("delay");if(d!=null)storage.gapMs=Number(d)||0;
+          var ch=get("channel");
+          if(ch)storage.channelId=String(ch);
+          else if(ctx&&ctx.channel&&ctx.channel.id)storage.channelId=String(ctx.channel.id);
+          else if(ctx&&ctx.channelId)storage.channelId=String(ctx.channelId);
+          spamStart();
+          return{type:4,data:{content:"spam started → "+(storage.channelId||"?")}};
+        }catch(e){return{type:4,data:{content:"spam error: "+String(e)}};}
+      }
+    });
+    if(typeof un==="function")unpatches.push(un);
+    log("slash /spam registered");
+    return true;
+  }catch(e){log("registerSlash",String(e));return false;}
+}
+
 function onLoad(){
+  try{registerSlash();}catch(_e){}
   try{
     ensure();resolveMods();
     log("onLoad MessageSpammer 2.2.0");
@@ -297,6 +336,7 @@ function onLoad(){
   }catch(e){log("onLoad",String(e));}
 }
 function onUnload(){
+  for(var i=0;i<unpatches.length;i++){try{unpatches[i]();}catch(_e){}}unpatches.length=0;
   try{runId++;var cid=activeChannel||String(storage.channelId||"").trim();if(cid)abortFlags[cid]=true;}catch(_e){}
   running=false;
   log("onUnload sent="+sent);
@@ -361,7 +401,7 @@ function Settings(){
       btn("fill","Use current channel","#4e5058",fillChannel);
       btn("start","Start spam","#5865F2",spamStart);
       btn("stop","spamstop","#ED4245",function(){spamStop("user");});
-      return React.createElement(Scroll,{style:{flex:1}},rows);
+      return React.createElement(Scroll,{style:{flex:1},contentContainerStyle:{paddingBottom:48},keyboardShouldPersistTaps:"handled"},rows);
     }catch(e){log("RN",String(e));}
   }
   return null;

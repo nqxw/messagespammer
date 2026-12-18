@@ -1,6 +1,6 @@
 {
-  "name": "MessageSpammer",
-  "description": "MessageSpammer 2.2.0 by sy \u2014 Endcord. general.py spam. fetch-first (fixes nonce crash), delay field, no soft count cap, spamstop.",
+  "name": "Message Spammer",
+  "description": "Message Spammer 1.3.0 by sy \u2014 /spam slash (message, count, delay, channel).",
   "authors": [
     {
       "name": "sy",
@@ -9,8 +9,8 @@
   ],
   "main": "index.js",
   "vendetta": {
-    "icon": "ic_message_24px"
+    "icon": "ic_chat_24px"
   },
-  "version": "2.2.0",
-  "hash": "a71a08e5dce5176ef7e54668809d5e1880a755034c2381d5481741b53f3e7a87"
+  "version": "1.3.0",
+  "hash": "15c86e2ab42dc795987ce2382f386bdb12f6e16aa05be6596ee8c45636412ad8"
 }
